@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import {
   LayoutGrid, // For Diverse Stock Selection
   Activity, // For Real-time Market Insights
@@ -517,7 +518,7 @@ In this guide, we will walk you through what equity trading really means, why it
               </div>
 
               <a
-                href="/signup"
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
               >
                 Get Started Today

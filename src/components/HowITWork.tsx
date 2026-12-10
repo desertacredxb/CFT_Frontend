@@ -1,13 +1,12 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import { FaRupeeSign, FaRegFileAlt } from "react-icons/fa";
 import { GiCutDiamond } from "react-icons/gi";
 import girlImage from "../assets/1.png"; // Update path if needed
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { usePopup } from "../components/PopupContext";
 
 export default function HowItWorks() {
-  const { openPopup } = usePopup();
 
   useEffect(() => {
     AOS.init({
@@ -87,12 +86,12 @@ export default function HowItWorks() {
             </div>
 
             <div className="flex items-start gap-4" data-aos="fade-right">
-              <button
-                onClick={openPopup}
+              <a
+                href={clientPortalUrl}
                 className=" mt-5 bg-[var(--primary-color)] text-black px-8 py-3 rounded-full font-semibold hover:shadow-[0_0_25px_var(--primary-color)] transition duration-300 w-fit"
               >
                 Start Trading Now
-              </button>
+              </a>
             </div>
           </div>
         </div>

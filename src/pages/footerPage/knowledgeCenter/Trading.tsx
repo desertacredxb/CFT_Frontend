@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import {
   BarChart3, // More modern than LineChart
   BadgeIndianRupee, // Financial symbol for brokerage & AMC
@@ -17,7 +18,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import FaqSection, { FaqItem } from "../../../components/FaqSection";
-import { useNavigate } from "react-router-dom";
 
 const faqs: FaqItem[] = [
   {
@@ -53,7 +53,6 @@ const faqs: FaqItem[] = [
 ];
 
 function Trading() {
-  const navigate = useNavigate();
   const features = [
     {
       icon: <BarChart3 className="text-[var(--primary-color)] w-8 h-8" />,
@@ -82,7 +81,7 @@ function Trading() {
   ];
 
   const onSignup = () => {
-    navigate("/signup")
+    window.location.assign(clientPortalUrl)
   }
   return (
     <div className="flex flex-col min-h-screen">

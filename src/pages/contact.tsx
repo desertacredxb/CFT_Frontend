@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import {
   Mail,
   Phone,
@@ -13,11 +14,9 @@ import Footer from "../components/Footer";
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { usePopup } from "../components/PopupContext";
 import { Helmet } from "react-helmet-async";
 
 function Contact() {
-  const { openPopup } = usePopup();
 
   useEffect(() => {
     AOS.init({ duration: 800, once: true });
@@ -115,12 +114,12 @@ function Contact() {
               problems, and everything else in between. Our professional staff
               is at your service 24x7!
             </p>
-            <button
-              onClick={openPopup}
+            <a
+              href={clientPortalUrl}
               className="mt-6 inline-block bg-[var(--primary-color)] text-black hover:shadow-[0_0_25px_var(--primary-color)] font-semibold px-6 py-3 rounded-full hover:bg-opacity-90 transition duration-300"
             >
               Start Trading Now
-            </button>
+            </a>
           </div>
 
           {/* Right Side: Contact Info */}

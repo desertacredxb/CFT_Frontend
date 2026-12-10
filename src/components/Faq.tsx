@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import faq_img from "../assets/FAQ with Text.png";
@@ -31,7 +32,6 @@ import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { SplitText } from "gsap/SplitText";
 import { TextPlugin } from "gsap/TextPlugin";
-import { usePopup } from "../components/PopupContext";
 
 gsap.registerPlugin(
   useGSAP,
@@ -102,7 +102,6 @@ const faqs: Faq[] = [
 
 const ToggleFAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  const { openPopup } = usePopup();
 
   const toggleFaq = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -161,12 +160,12 @@ const ToggleFAQ = () => {
 
             {/* ✅ Add the button below the FAQ list */}
             <div className="flex justify-center pt-6">
-              <button
-                onClick={openPopup}
+              <a
+                href={clientPortalUrl}
                 className="inline-block bg-[var(--primary-color)] text-black hover:shadow-[0_0_25px_var(--primary-color)] font-semibold px-6 py-3 rounded-full hover:bg-opacity-90 transition duration-300"
               >
                 Start Trading Now
-              </button>
+              </a>
             </div>
           </div>
         </div>

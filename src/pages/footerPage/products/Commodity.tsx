@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import {
   FaChartLine,
   FaPercentage,
@@ -369,7 +370,7 @@ function Commodity() {
                 </p>
 
                 <a
-                  href="/signup"
+                  href={clientPortalUrl}
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border border-[--primary-color] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
                 >
                   Create My Free Account
@@ -732,7 +733,7 @@ function Commodity() {
                 </p>
 
                 <a
-                  href="/signup"
+                  href={clientPortalUrl}
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
                 >
                   Book My Free Session
@@ -1147,7 +1148,7 @@ function Commodity() {
                 </p>
 
                 <a
-                  href="/signup"
+                  href={clientPortalUrl}
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white border border-[--primary-color] font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
                 >
                   Get Started for Free
@@ -1243,7 +1244,7 @@ function Commodity() {
                 </p>
 
                 <a
-                  href="/signup"
+                  href={clientPortalUrl}
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border border-[--primary-color] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
                 >
                   Open My Free Account Now

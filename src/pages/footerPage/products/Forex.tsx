@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import { LuGlobe, LuLayoutDashboard, LuHeadphones } from "react-icons/lu";
 import PageBanner from "../../../components/BannerImage";
 import Footer from "../../../components/Footer";
@@ -6,7 +7,6 @@ import FaqSection, { FaqItem } from "../../../components/FaqSection";
 import cfdImage from "../../../assets/forex.png";
 import { ArrowBigRight, LucideBarChart2 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { useNavigate } from "react-router-dom";
 
 const faqs: FaqItem[] = [
   {
@@ -27,7 +27,6 @@ const faqs: FaqItem[] = [
   }
 ];
 function Forex() {
-  const navigator = useNavigate();
 
   const features = [
     {
@@ -237,12 +236,12 @@ function Forex() {
                   beginners and professionals alike.
                 </p>
 
-                <button
-                  onClick={() => navigator("/signup")}
+                <a
+                  href={clientPortalUrl}
                   className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border-[--primary-color] border text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
                 >
                   Open Free Account <ArrowBigRight />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -345,12 +344,12 @@ function Forex() {
                   </p>
                 </div>
 
-                <button
-                  onClick={() => navigator("/signup")}
+                <a
+                  href={clientPortalUrl}
                   className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border-[--primary-color] border text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
                 >
                   Start Learning Forex Now <ArrowBigRight />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -647,12 +646,12 @@ function Forex() {
                 Get step-by-step guidance, expert insights, and a community that grows with you at Master Traders.
               </p>
 
-              <button
-                onClick={() => navigator("/signup")}
+              <a
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-10 py-5 rounded-xl bg-[--bg-primary-gradient] border-[--primary-color] border text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg text-lg"
               >
                 Get Started With Master Traders <ArrowBigRight />
-              </button>
+              </a>
             </div>
           </div>
         </div>

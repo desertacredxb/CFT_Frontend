@@ -1,8 +1,7 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FiMenu, FiMoon, FiSun } from "react-icons/fi";
-// import { usePopup } from "../components/PopupContext";
-import { useNavigate } from "react-router-dom";
 
 declare global {
   interface Window {
@@ -19,16 +18,6 @@ const Navbar = () => {
       ? localStorage.getItem("theme") === "dark"
       : true;
   });
-  // const { openPopup } = usePopup();
-
-  // const [showLoginDropdown, setShowLoginDropdown] = useState(false);
-  // const [showUserSubMenu, setShowUserSubMenu] = useState(false);
-  // const [showBrokerSubMenu, setShowBrokerSubMenu] = useState(false);
-
-  // const [mobileLoginExpanded, setMobileLoginExpanded] = useState(false);
-  // const [mobileUserExpanded, setMobileUserExpanded] = useState(false);
-  // const [mobileBrokerExpanded, setMobileBrokerExpanded] = useState(false);
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (darkMode) {
@@ -104,7 +93,7 @@ const Navbar = () => {
                 >
                   {darkMode ? <FiSun /> : <FiMoon />}
                 </button>
-                <button onClick={() => setIsOpen(!isOpen)} className="text-2xl">
+                <button aria-label="Open menu" aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="text-2xl">
                   <FiMenu />
                 </button>
               </div>
@@ -156,79 +145,11 @@ const Navbar = () => {
                   }`}
                 ></div>
 
-                {/* Desktop Login Dropdown */}
-                {/* <div
-                  className="relative"
-                  onMouseEnter={() => setShowLoginDropdown(true)}
-                  onMouseLeave={() => {
-                    setShowLoginDropdown(false);
-                    setShowUserSubMenu(false);
-                    setShowBrokerSubMenu(false);
-                  }}
-                >
-                  <button
-                    className={`text-sm border py-2 px-4 rounded-full shadow-[0_0_10px_var(--primary-color)] transition ${
-                      darkMode
-                        ? "border-[var(--primary-color)] text-[var(--primary-color)] hover:bg-white hover:text-black"
-                        : "border-[var(--primary-color)] text-[var(--primary-color)] hover:bg-black hover:text-white"
-                    }`}
-                  >
-                    Login
-                  </button>
-
-                  {showLoginDropdown && (
-                    <div className="absolute py-5 right-0 w-44 bg-white dark:bg-black shadow-lg rounded-md text-left z-50">
-                      <div
-                        className="px-4 py-2 hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer relative"
-                        onMouseEnter={() => setShowUserSubMenu(true)}
-                        onMouseLeave={() => setShowUserSubMenu(false)}
-                      >
-                        User Login
-                        {showUserSubMenu && (
-                          <div className="absolute py-2 right-full top-0 ml-1 w-40 bg-white dark:bg-black shadow-md rounded">
-                            <a
-                              href="https://V1-Cfttraders.com"
-                              className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800"
-                            >
-                              Version 1
-                            </a>
-                            <a
-                              href="https://v2-cfttraders.com/"
-                              className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800"
-                            >
-                              Version 2
-                            </a>
-                          </div>
-                        )}
-                      </div>
-                      <div
-                        className="px-4 py-2 hover:bg-gray-200 dark:hover:bg-gray-700 cursor-pointer relative"
-                        onMouseEnter={() => setShowBrokerSubMenu(true)}
-                        onMouseLeave={() => setShowBrokerSubMenu(false)}
-                      >
-                        Broker Login
-                        {showBrokerSubMenu && (
-                          <div className="absolute right-full top-0 ml-1 w-40 bg-white dark:bg-black shadow-md rounded">
-                            <a
-                              href="https://Trade-dost.com"
-                              className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800"
-                            >
-                              Version 1
-                            </a>
-                            <a
-                              href="https://tradedostfx.com/master"
-                              className="block px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-800"
-                            >
-                              Version 2
-                            </a>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-                </div> */}
-                <button
-                  onClick={() => navigate("/signup")}
+                <a href={clientPortalUrl} className="text-sm hover:text-[var(--primary-color)]">
+                  Login
+                </a>
+                <a
+                  href={clientPortalUrl}
                   className={`text-sm border py-2 px-4 rounded-full shadow-[0_0_10px_var(--primary-color)] transition ${
                     darkMode
                       ? "border-[var(--primary-color)] text-[var(--primary-color)] hover:bg-white hover:text-black"
@@ -236,7 +157,7 @@ const Navbar = () => {
                   }`}
                 >
                   Sign up
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -245,13 +166,13 @@ const Navbar = () => {
         {/* Mobile Dropdown */}
         {isOpen && (
           <div
-            className={`md:hidden fixed inset-0 z-[9999] flex flex-col pl-2 pr-5 pb-6 pt-3 mt-16 ${
+            className={`lg:hidden fixed inset-0 z-[9999] flex flex-col pl-2 pr-5 pb-6 pt-3 mt-16 ${
               darkMode ? "bg-black text-white" : "bg-white text-black"
             }`}
           >
             <div className="flex justify-between items-center mb-6">
               <img src={"MT-logo.png"} alt="Master Trader" className="w-36" />
-              <button onClick={() => setIsOpen(false)} className="text-2xl">
+              <button aria-label="Close menu" onClick={() => setIsOpen(false)} className="text-2xl">
                 ✕
               </button>
             </div>
@@ -270,65 +191,16 @@ const Navbar = () => {
                   {item.label}
                 </Link>
               ))}
-              <button
-                onClick={() => navigate("/signup")}
+              <a
+                href={clientPortalUrl}
                 className="w-fit text-left border border-[var(--primary-color)] text-[var(--primary-color)] py-2 px-4 rounded-md"
               >
                 Sign up
-              </button>
+              </a>
 
-              {/* Mobile Login Dropdown */}
-              {/* <div className="mt-4 ">
-                <button
-                  onClick={() => setMobileLoginExpanded(!mobileLoginExpanded)}
-                  className="w-fit text-left border py-2 px-4 rounded-md"
-                >
-                  Login ▾
-                </button>
-
-                {mobileLoginExpanded && (
-                  <div className="pl-4 space-y-2">
-                    <button
-                      onClick={() => setMobileUserExpanded(!mobileUserExpanded)}
-                      className="block text-left w-full"
-                    >
-                      User Login ▸
-                    </button>
-                    {mobileUserExpanded && (
-                      <div className="pl-4 space-y-1">
-                        <a href="https://V1-Cfttraders.com" className="block">
-                          Version 1
-                        </a>
-                        <a href="https://v2-cfttraders.com/" className="block">
-                          Version 2
-                        </a>
-                      </div>
-                    )}
-
-                    <button
-                      onClick={() =>
-                        setMobileBrokerExpanded(!mobileBrokerExpanded)
-                      }
-                      className="block text-left w-full"
-                    >
-                      Broker Login ▸
-                    </button>
-                    {mobileBrokerExpanded && (
-                      <div className="pl-4 space-y-1">
-                        <a href="https://Trade-dost.com" className="block">
-                          Version 1
-                        </a>
-                        <a
-                          href="https://tradedostfx.com/master"
-                          className="block"
-                        >
-                          Version 2
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div> */}
+              <a href={clientPortalUrl} className="w-fit text-lg hover:text-[var(--primary-color)]">
+                Login
+              </a>
             </div>
           </div>
         )}
@@ -337,7 +209,7 @@ const Navbar = () => {
       {!isOpen && (
         <div
           id="google_translate_element"
-          className="fixed z-[99] right-[100px] top-[24px] translate-x-0 md:right-[120px] md:top-[24px] lg:right-[220px] lg:top-[23px] lg:-translate-x-1/2"
+          className="fixed z-[99] right-[100px] top-[24px] translate-x-0 md:right-[120px] md:top-[24px] lg:right-[280px] lg:top-[23px] lg:-translate-x-1/2"
         />
       )}
     </>

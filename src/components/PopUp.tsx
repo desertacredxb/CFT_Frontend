@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { clientPortalUrl } from "../data/clientPortal";
 import "../index.css";
 import { usePopup } from "../components/PopupContext";
 import { toast } from "react-toastify";
@@ -26,7 +26,6 @@ const parseResponse = async (response: Response): Promise<ApiResponse> => {
 };
 
 const Popup = () => {
-  const navigate = useNavigate();
   const { showPopup, openPopup, closePopup } = usePopup();
 
   const [step, setStep] = useState<"form" | "done">("form");
@@ -177,7 +176,7 @@ const Popup = () => {
         // Navigate after brief delay and auto-close modal
         setTimeout(() => {
           handleClose();
-          navigate("/login");
+          window.location.assign(clientPortalUrl);
         }, 2000);
       } else {
         const failureMessage = leadData.message || "Registration failed";

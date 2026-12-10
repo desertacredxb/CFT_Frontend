@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -6,7 +7,6 @@ import worldGraph from "../assets/1.png";
 import Footer from "../components/Footer";
 import Navbar from "../components/Nav";
 import { FaCheckCircle } from "react-icons/fa";
-import { usePopup } from "../components/PopupContext";
 import { Helmet } from "react-helmet-async";
 
 const points = [
@@ -74,7 +74,6 @@ const offers = [
 ];
 
 const AboutUsSection = () => {
-  const { openPopup } = usePopup();
   useEffect(() => {
     AOS.init({ duration: 1000, once: false });
   }, []);
@@ -178,12 +177,12 @@ const AboutUsSection = () => {
             real-time information to keep you informed, and support your growth
             with features designed to meet your needs rather than just ours.
           </p>
-          <button
-            onClick={openPopup}
+          <a
+            href={clientPortalUrl}
             className="mt-6 inline-block bg-[var(--primary-color)] text-black hover:shadow-[0_0_25px_var(--primary-color)] font-semibold px-6 py-3 rounded-full hover:bg-opacity-90 transition duration-300"
           >
             Start Trading Now
-          </button>
+          </a>
         </div>
 
         {/* Right: Image with AOS animation */}
@@ -367,12 +366,12 @@ const AboutUsSection = () => {
               </div>
 
               {/* Call to Action Button */}
-              <button
-                onClick={openPopup}
+              <a
+                href={clientPortalUrl}
                 className="bg-[var(--primary-color)] text-black hover:shadow-[0_0_25px_var(--primary-color)] font-semibold px-6 py-3 rounded-full hover:bg-opacity-90 transition duration-300"
               >
                 Start Trading Now
-              </button>
+              </a>
             </div>
           </div>
         </div>

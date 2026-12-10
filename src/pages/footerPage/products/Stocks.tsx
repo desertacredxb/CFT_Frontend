@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import { LuLayoutDashboard, LuHeadphones } from "react-icons/lu";
 import PageBanner from "../../../components/BannerImage";
 import Footer from "../../../components/Footer";
@@ -5,7 +6,6 @@ import Navbar from "../../../components/Nav";
 import cfdImage from "../../../assets/stocks.png";
 import { ArrowBigRight, LucideBarChart2, LucideLineChart } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { useNavigate } from "react-router-dom";
 
 const faqs = [
   {
@@ -76,7 +76,6 @@ const faqs = [
 ];
 
 function Stocks() {
-  const navigate = useNavigate();
   const features = [
     {
       icon: (
@@ -414,12 +413,12 @@ function Stocks() {
                   </p>
                 </div>
 
-                <button
-                  onClick={() => navigate("/signup")}
+                <a
+                  href={clientPortalUrl}
                   className="mt-8 lg:mt-0 px-8 py-4 flex gap-1 items-center rounded-xl bg-[--bg-primary-gradient] text-white font-semibold border border-[--primary-color] hover:scale-105 transition-all duration-300 whitespace-nowrap shadow-xl"
                 >
                   Open Free Account <ArrowBigRight />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -583,7 +582,7 @@ function Stocks() {
                 </p>
 
                 <a
-                  href="/signup"
+                  href={clientPortalUrl}
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border border-[--primary-color] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
                 >
                   Learn About Global Trading
@@ -1206,7 +1205,7 @@ function Stocks() {
                 </p>
 
                 <a
-                  href="/signup"
+                  href={clientPortalUrl}
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border border-[--primary-color] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
                 >
                   Get Started Now
@@ -1371,7 +1370,7 @@ function Stocks() {
                 </p>
 
                 <a
-                  href="/signup"
+                  href={clientPortalUrl}
                   className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border border-[--primary-color] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
                 >
                   Create Your Account

@@ -1,9 +1,9 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import React, { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LockKeyhole, LayoutDashboard, ShieldCheck } from "lucide-react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { usePopup } from "../components/PopupContext";
 
 const features = [
   { text: "	All Markets. One Dashboard.", icon: LayoutDashboard },
@@ -19,7 +19,6 @@ const slideVariants = {
 
 const WhyChoose: React.FC = () => {
   const [index, setIndex] = useState(0);
-  const { openPopup } = usePopup();
 
   useEffect(() => {
     AOS.init({ duration: 1200, once: true });
@@ -88,12 +87,12 @@ const WhyChoose: React.FC = () => {
             As a leading online trading platform in India, Master Trader lets you trade freely across Forex, Crypto, NSE, and MCX, with 0% commission eating into your earnings. Every rupee you earn stays yours.
           </p>
 
-          <button
-            onClick={openPopup}
+          <a
+            href={clientPortalUrl}
             className="mt-6 inline-block bg-[var(--primary-color)] text-[#140E05] hover:shadow-[0_0_25px_rgba(245,190,73,0.5)] font-bold px-8 py-3 rounded-full hover:bg-opacity-90 transition duration-300"
           >
             Start Trading Now
-          </button>
+          </a>
         </div>
       </section>
     </section>

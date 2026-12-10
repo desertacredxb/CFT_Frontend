@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import sideImage from "../assets/newabout.webp";
-import { useNavigate } from "react-router-dom";
+import { clientPortalUrl } from "../data/clientPortal";
 import {
   FiMoon,
   FiSun,
@@ -29,7 +29,6 @@ const Signup_V2 = () => {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error" | "">("");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
 
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("theme")
@@ -139,7 +138,7 @@ const Signup_V2 = () => {
           toast.success("Registration successful!");
 
           setTimeout(() => {
-            navigate("/login");
+            window.location.assign(clientPortalUrl);
           }, 1500);
         } else {
           setMessage(data.message || "Registration failed");

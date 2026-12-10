@@ -1,7 +1,7 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import React, { useEffect, useState } from "react";
 import home from "../assets/Home.jpg";
 import axios from "axios";
-import { usePopup } from "../components/PopupContext";
 
 const baseURL = import.meta.env.VITE_API_BASE_URL;
 
@@ -20,7 +20,6 @@ type Offer = {
 const HeroSection: React.FC = () => {
   const [offers, setOffers] = useState<Offer[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const { openPopup } = usePopup();
 
   useEffect(() => {
     const fetchOffer = async () => {
@@ -86,12 +85,12 @@ const HeroSection: React.FC = () => {
             round-the-clock support.
           </p>
 
-          <button
-            onClick={openPopup}
+          <a
+            href={clientPortalUrl}
             className="mt-5 bg-[var(--primary-color)] text-black px-8 py-3 rounded-full font-semibold hover:bg-white shadow-[0_0_25px_var(--primary-color)] transition duration-300 w-fit"
           >
             Start Trading Now
-          </button>
+          </a>
 
           <p className="text-sm italic">Trading involves risk, and profits are not guaranteed. Please trade responsibly.</p>
 

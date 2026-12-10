@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import {
   TrendingUp,
   Globe,
@@ -343,7 +344,7 @@ This page explains what intraday trading is, how it works, what risks are involv
               </div>
 
               <a
-                href="/signup"
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
               >
                 Get Started Free
@@ -417,7 +418,7 @@ This page explains what intraday trading is, how it works, what risks are involv
               </div>
 
               <a
-                href="/signup"
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
               >
                 Explore Trading Tools
@@ -495,7 +496,7 @@ This page explains what intraday trading is, how it works, what risks are involv
               </div>
 
               <a
-                href="/signup"
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
               >
                 Create My Account
@@ -599,7 +600,7 @@ This page explains what intraday trading is, how it works, what risks are involv
               </div>
 
               <a
-                href="/signup"
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
               >
                 Start Trading Now
