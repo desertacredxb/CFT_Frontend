@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../data/clientPortal";
 import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import {
@@ -9,7 +10,6 @@ import {
 import Navbar from "../../components/Nav";
 import PageBanner from "../../components/BannerImage";
 import Footer from "../../components/Footer";
-import { Link } from "react-router-dom";
 
 // 1. FAQ Data
 const faqs = [
@@ -344,12 +344,12 @@ Since MCX prices for gold and silver largely track what happens on COMEX overnig
             Yes. COMEX is owned by the CME Group and regulated by the U.S. CFTC (Commodity Futures Trading Commission), ensuring robust oversight and transparency.
           </p>
           <div className="flex justify-center">
-            <Link
-              to={"/signup"}
+            <a
+              href={clientPortalUrl}
               className="mt-8 inline-block rounded-full bg-[var(--primary-color)] px-6 py-3 font-semibold text-white transition hover:bg-opacity-90"
             >
               Start Trading Now
-            </Link>
+            </a>
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import {
   ArrowBigRight,
   Globe2,
@@ -5,7 +6,6 @@ import {
   Timer,
 } from "lucide-react";
 import { Helmet } from "react-helmet-async";
-import { useNavigate } from "react-router-dom";
 import PageBanner from "../../../components/BannerImage";
 import FaqSection, { FaqItem } from "../../../components/FaqSection";
 import Footer from "../../../components/Footer";
@@ -86,8 +86,7 @@ const steps = [
 ];
 
 function Comex() {
-  const navigate = useNavigate();
-  const goToSignup = () => navigate("/signup");
+  const goToSignup = () => window.location.assign(clientPortalUrl);
 
   const features = [
     {

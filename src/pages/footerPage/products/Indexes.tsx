@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import {
   LineChart,
   Globe,
@@ -10,7 +11,6 @@ import PageBanner from "../../../components/BannerImage";
 import Footer from "../../../components/Footer";
 import Navbar from "../../../components/Nav";
 import { Helmet } from "react-helmet-async";
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 const faqs = [
@@ -68,7 +68,6 @@ const faqs = [
 ];
 
 function Indexes() {
-  const navigator = useNavigate();
   const [active, setActive] = useState(0);
   const features = [
     {
@@ -281,12 +280,12 @@ function Indexes() {
                   beginners and professionals alike.
                 </p>
 
-                <button
-                  onClick={() => navigator("/signup")}
+                <a
+                  href={clientPortalUrl}
                   className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border-[--primary-color] border text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
                 >
                   Open Free Account <ArrowBigRight />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -396,12 +395,12 @@ function Indexes() {
                   </p>
                 </div>
 
-                <button
-                  onClick={() => navigator("/signup")}
+                <a
+                  href={clientPortalUrl}
                   className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border-[--primary-color] border text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
                 >
                   Explore Learning Resources <ArrowBigRight />
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -958,7 +957,7 @@ function Indexes() {
               </p>
 
               <a
-                href="/signup"
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
               >
                 Create Your Free Account

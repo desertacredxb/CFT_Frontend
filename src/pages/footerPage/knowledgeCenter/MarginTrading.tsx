@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../../../data/clientPortal";
 import {
   ArrowBigRight,
   Scale,
@@ -12,7 +13,6 @@ import Footer from "../../../components/Footer";
 import Navbar from "../../../components/Nav";
 import cfdImage from "../../../assets/Margin Trading.png";
 import { Helmet } from "react-helmet-async";
-import { Link, useNavigate } from "react-router-dom";
 import FaqSection from "../../../components/FaqSection";
 
 const faqs = [
@@ -126,7 +126,6 @@ const goldenRules = [
 ];
 
 function MarginTrading() {
-  const navigator = useNavigate();
 
   const features = [
     {
@@ -434,12 +433,12 @@ function MarginTrading() {
                   </p>
                 </div>
 
-                <Link
-                  to={'/signup'}
+                <a
+                  href={clientPortalUrl}
                   className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] border-[--primary-color] border text-white font-semibold hover:scale-105 transition-all duration-300 shadow-lg whitespace-nowrap"
                 >
                   Explore Margin Trading Tools <ArrowBigRight />
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -654,13 +653,13 @@ This is why it is not something to jump into without preparation. Every trader w
                 Join Master Traders and get access to transparent margin rates, built-in risk tools, and a support team that actually explains things.
               </p>
 
-              <button
-                onClick={() => navigator("/signup")}
+              <a
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
               >
                 Create Your Free Account
                 <ArrowBigRight />
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -763,13 +762,13 @@ This is why it is not something to jump into without preparation. Every trader w
                 Master Traders is here to help you trade with knowledge, not guesswork. Open your account and start with tools built for real risk management. 
               </p>
 
-              <Link
-                to={"/signup"}
+              <a
+                href={clientPortalUrl}
                 className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-[--bg-primary-gradient] text-white font-semibold hover:scale-105 transition-all duration-300 shadow-xl"
               >
                 Get Started with Master Traders
                 <ArrowBigRight />
-              </Link>
+              </a>
             </div>
           </div>
         </div>

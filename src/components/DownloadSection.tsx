@@ -1,12 +1,11 @@
+import { clientPortalUrl } from "../data/clientPortal";
 // import gif from "../assets/trading-gif.gif"; // ✅ new gif
 import gif from "../assets/trading-img.png";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
-import { usePopup } from "../components/PopupContext";
 
 export default function DownloadSection() {
-  const { openPopup } = usePopup();
 
   useEffect(() => {
     AOS.init({
@@ -49,12 +48,12 @@ export default function DownloadSection() {
 
           {/* Buttons */}
           <div className="mt-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-            <button
-              onClick={openPopup}
+            <a
+              href={clientPortalUrl}
               className="bg-[var(--primary-color)] text-black px-8 py-3 rounded-full font-semibold hover:shadow-[0_0_25px_var(--primary-color)] transition duration-300"
             >
               Start Trading Now
-            </button>
+            </a>
 
             <a
               href="/tradeDost24.apk"
