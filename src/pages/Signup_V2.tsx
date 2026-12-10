@@ -363,6 +363,15 @@ const Signup_V2 = () => {
                   </div>
                 )}
               </form>
+              <p className="mt-4 text-center text-sm text-slate-600 dark:text-slate-300">
+                Already have an account?{" "}
+                <a
+                  href={clientPortalUrl}
+                  className="font-semibold text-amber-700 underline dark:text-amber-400"
+                >
+                  Sign In
+                </a>
+              </p>
             </div>
           </div>
         </div>
