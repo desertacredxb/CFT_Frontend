@@ -7,7 +7,7 @@ import Footer from "../components/Footer";
 import HeroSection from "../components/Hero";
 import HowItWorks from "../components/HowITWork";
 import Carousel from "../components/ImageCarousel";
-import MobileAppLinks from "../components/MobileAppLinks";
+import AppInstallLinks from "../components/AppInstallLinks";
 import Navbar from "../components/Nav";
 // import Popup from "../components/PopUp";
 // import RegulatoryDisclaimer from "../components/RegulatoryDisclaimer";
@@ -86,10 +86,9 @@ export const Landing = () => {
 
 
       <Navbar />
-      <div className="border-b border-gray-200 bg-white pt-20 dark:border-gray-800 dark:bg-black">
-        <div className="mx-auto flex w-11/12 items-center justify-center gap-4 py-2 sm:justify-end">
-          <span className="hidden text-sm font-medium text-gray-700 dark:text-gray-300 sm:inline">Get the app</span>
-          <MobileAppLinks />
+      <div className="pt-20">
+        <div className="app-install-strip flex justify-center bg-white dark:bg-black">
+          <div className="py-2"><AppInstallLinks dock /></div>
         </div>
       </div>
       <HeroSection />
