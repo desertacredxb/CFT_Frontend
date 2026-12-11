@@ -61,7 +61,7 @@ const HeroSection: React.FC = () => {
       <div className="relative z-10  w-11/12 md:w-5/6 mx-auto  flex flex-col md:flex-row justify-between items-center gap-10 py-12 md:py-0">
         {/* Left Content */}
         <div className="max-w-2xl text-white space-y-8">
-          <h1 className="text-4xl font-bold leading-tight text-start md:mt-10 mt-28">
+          <h1 className="text-4xl font-bold leading-tight text-start">
             India's #1 Online Trading Platform
           </h1>
           <h2 className="text-2xl font-semibold leading-tight text-start">

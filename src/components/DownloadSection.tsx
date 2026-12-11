@@ -1,3 +1,4 @@
+import MobileAppLinks from "./MobileAppLinks";
 import { clientPortalUrl } from "../data/clientPortal";
 // import gif from "../assets/trading-gif.gif"; // ✅ new gif
 import gif from "../assets/trading-img.png";
@@ -47,7 +48,7 @@ export default function DownloadSection() {
           </i>
 
           {/* Buttons */}
-          <div className="mt-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div className="mt-5 flex flex-wrap items-center gap-4">
             <a
               href={clientPortalUrl}
               className="bg-[var(--primary-color)] text-black px-8 py-3 rounded-full font-semibold hover:shadow-[0_0_25px_var(--primary-color)] transition duration-300"
@@ -55,13 +56,11 @@ export default function DownloadSection() {
               Start Trading Now
             </a>
 
-            <a
-              href="/tradeDost24.apk"
-              download
-              className="bg-gray-800 text-white px-8 py-3 rounded-full font-semibold hover:shadow-[0_0_25px_var(--primary-color)] transition duration-300"
-            >
-              Download Android App
-            </a>
+            <MobileAppLinks />
+          </div>
+          <div className="mt-4 space-y-1 text-sm text-gray-700 dark:text-gray-300">
+            <p><strong>Android:</strong> Open in Chrome, tap Android App on the V2 screen, then tap Install.</p>
+            <p><strong>iPhone:</strong> Open in Safari, download the Master Trader profile, then open Settings to review and install it.</p>
           </div>
         </div>
       </div>
