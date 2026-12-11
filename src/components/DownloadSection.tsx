@@ -1,4 +1,4 @@
-import MobileAppLinks from "./MobileAppLinks";
+import AppInstallLinks from "./AppInstallLinks";
 import { clientPortalUrl } from "../data/clientPortal";
 // import gif from "../assets/trading-gif.gif"; // ✅ new gif
 import gif from "../assets/trading-img.png";
@@ -25,7 +25,7 @@ export default function DownloadSection() {
         <div className="md:w-1/2 flex justify-center ">
           <img
             src={gif}
-            alt="MetaTrader Devices"
+            alt="Master Trader on desktop and mobile"
             className="max-w-[90%] md:max-w-full "
             draggable="false"
           />
@@ -34,7 +34,7 @@ export default function DownloadSection() {
         {/* Right: Text & Buttons */}
         <div className="md:w-1/2 text-left">
           <h2 className="text-3xl md:text-4xl font-semibold leading-tight mb-4">
-            Grow Your Money with{" "}
+            Download{" "}
             <span className="text-[var(--primary-color)] italic font-bold">
               Master Trader
             </span>
@@ -56,7 +56,7 @@ export default function DownloadSection() {
               Start Trading Now
             </a>
 
-            <MobileAppLinks />
+            <AppInstallLinks />
           </div>
           <div className="mt-4 space-y-1 text-sm text-gray-700 dark:text-gray-300">
             <p><strong>Android:</strong> Open in Chrome, tap Android App on the V2 screen, then tap Install.</p>
