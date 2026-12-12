@@ -7,21 +7,39 @@ function escapeHtml(text: string) {
     .replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 }
 
+// Remove the retired trackers before Vite builds any public page from the HTML template.
+const retiredPixelIds = ["889024904059712", "738311215815734"];
+
+function removeRetiredPixels(html: string) {
+  return html.replace(/<(script|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, (element) => {
+    const isMetaTracker = element.includes("connect.facebook.net/en_US/fbevents.js")
+      || element.includes("www.facebook.com/tr?id=");
+    const isRetired = retiredPixelIds.some((id) => element.includes(id));
+    return isMetaTracker && isRetired ? "" : element;
+  });
+}
+
 export default defineConfig({
   plugins: [
     react(),
     {
       name: "public-page-html",
       enforce: "post",
-      transformIndexHtml() {
-        return [{
-          tag: "meta",
-          attrs: {
-            name: "facebook-domain-verification",
-            content: "ehe4rd55z82evf1n04xlperjd8ssx0",
-          },
-          injectTo: "head",
-        }];
+      transformIndexHtml: {
+        order: "pre",
+        handler(html) {
+          return {
+            html: removeRetiredPixels(html),
+            tags: [{
+              tag: "meta",
+              attrs: {
+                name: "facebook-domain-verification",
+                content: "ehe4rd55z82evf1n04xlperjd8ssx0",
+              },
+              injectTo: "head",
+            }],
+          };
+        },
       },
       generateBundle(_, bundle) {
         const shell = bundle["index.html"];
