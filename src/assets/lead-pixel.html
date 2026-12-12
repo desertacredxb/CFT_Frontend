@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <title>Master Trader advertising measurement</title>
+</head>
+<body>
+<script>
+  (() => {
+    const frame = window.frameElement;
+    if (!frame) return;
+    const { source, eventId, pixelId } = frame.dataset;
+    if (!source || !eventId || !pixelId) return;
+    const page = new URL(source);
+    if (page.origin !== location.origin) return;
+    history.replaceState(null, "", page.origin + page.pathname);
+
+    function fbq() {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    }
+    fbq.queue = [];
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = "2.0";
+    fbq.disablePushState = true;
+    window.fbq = window._fbq = fbq;
+    fbq("set", "autoConfig", false, pixelId);
+    fbq("init", pixelId);
+    fbq("trackSingle", pixelId, "Lead", {}, {eventID: eventId});
+
+    const sdk = document.createElement("script");
+    sdk.async = true;
+    sdk.src = "https://connect.facebook.net/en_US/fbevents.js";
+    document.head.appendChild(sdk);
+  })();
+</script>
+</body>
+</html>

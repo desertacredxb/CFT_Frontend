@@ -1,4 +1,4 @@
-import MetaLeadConsent, { useMetaLead } from "../components/MetaLeadConsent";
+import MetaLeadNotice, { useMetaLead } from "../components/MetaLeadNotice";
 import { useEffect, useState } from "react";
 import { clientPortalUrl } from "../data/clientPortal";
 import "../index.css";
@@ -8,7 +8,6 @@ const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "https://cft-backend.onrender.com";
 
 type ApiResponse = {
-  metaLeadId?: string;
   message?: string;
   status?: boolean | string;
   success?: boolean;
@@ -124,12 +123,13 @@ const Popup = () => {
       });
 
       // 2. Local Express Backend API
+      const meta = metaLead.context(phone.trim());
       const localLeadPromise = fetch(`${BASE_URL}/api/leads`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ ...payload, meta: metaLead.context(phone.trim()) }),
+        body: JSON.stringify({ ...payload, meta }),
       });
 
       const [thirdPartyResult, localLeadResult] = await Promise.allSettled([
@@ -169,7 +169,7 @@ const Popup = () => {
       }
 
       if (leadResponse.ok) {
-        metaLead.confirm(leadData.metaLeadId);
+        metaLead.confirm(meta);
         setMessage("Registration successful!");
         setMessageType("success");
         toast.success("Registration successful!");
@@ -281,7 +281,6 @@ const Popup = () => {
                 onChange={(e) => setMarketSegment(e.target.value)}
                 className="w-full border border-gray-600 focus:border-[var(--primary-color)] bg-transparent text-white p-2 placeholder-gray-400 outline-none text-sm sm:text-base rounded"
               />
-              <MetaLeadConsent checked={metaLead.consent} onChange={metaLead.updateConsent} />
               <button
                 type="submit"
                 disabled={loading}
@@ -289,6 +288,7 @@ const Popup = () => {
               >
                 {loading ? "Registering..." : "SUBMIT"}
               </button>
+              <MetaLeadNotice />
             </form>
           </>
         )}

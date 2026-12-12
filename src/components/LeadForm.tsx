@@ -1,4 +1,4 @@
-import MetaLeadConsent, { useMetaLead } from "./MetaLeadConsent";
+import MetaLeadNotice, { useMetaLead } from "./MetaLeadNotice";
 import { useState } from "react";
 import "../index.css";
 import Navbar from "./Nav";
@@ -30,16 +30,17 @@ const LeadForm = () => {
         setError("");
 
         try {
+            const meta = metaLead.context(email.trim().toLowerCase());
             const res = await fetch(`${baseURL}/api/direct`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ fullName, phone, city, email, marketSegment, meta: metaLead.context(email.trim().toLowerCase()) }),
+                body: JSON.stringify({ fullName, phone, city, email, marketSegment, meta }),
             });
 
             const data = await res.json();
 
             if (res.ok) {
-                metaLead.confirm(data?.metaLeadId);
+                metaLead.confirm(meta);
                 setStep("done");
             } else {
                 setError(data.error || "Failed to submit. Please try again.");
@@ -112,7 +113,6 @@ const LeadForm = () => {
                                 {error && (
                                     <p className="text-red-500 text-sm text-center">{error}</p>
                                 )}
-                                <MetaLeadConsent checked={metaLead.consent} onChange={metaLead.updateConsent} />
                                 <button
                                     type="submit"
                                     disabled={loading}
@@ -120,6 +120,7 @@ const LeadForm = () => {
                                 >
                                     {loading ? "Submitting..." : "SUBMIT"}
                                 </button>
+                                <MetaLeadNotice />
                             </form>
                         </>
                     )}

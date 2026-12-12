@@ -1,4 +1,4 @@
-import MetaLeadConsent, { useMetaLead } from "../components/MetaLeadConsent";
+import MetaLeadNotice, { useMetaLead } from "../components/MetaLeadNotice";
 import { useEffect, useState } from "react";
 import sideImage from "../assets/newabout.webp";
 import { clientPortalUrl } from "../data/clientPortal";
@@ -93,12 +93,13 @@ const Signup_V2 = () => {
       // Prepare both requests to run in parallel
 
       // 1. Third Party API (Needs full URL in production)
+      const meta = metaLead.context(phone.trim());
       const thirdPartyPromise = fetch(`${BASE_URL}/api/leads/register-user`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, meta }),
       });
 
       // 2. Local Express Backend API
@@ -107,7 +108,7 @@ const Signup_V2 = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ ...payload, meta: metaLead.context(phone.trim()) }),
+        body: JSON.stringify(payload),
       });
 
       // Execute both API calls in parallel
@@ -126,11 +127,6 @@ const Signup_V2 = () => {
         );
       }
 
-      if (localLeadResult.status === "fulfilled" && localLeadResult.value.ok) {
-        const captured = await localLeadResult.value.json().catch(() => null);
-        metaLead.confirm(captured?.metaLeadId);
-      }
-
       // Process the third-party API result (Primary workflow)
       if (thirdPartyResult.status === "fulfilled") {
         const response = thirdPartyResult.value;
@@ -140,6 +136,7 @@ const Signup_V2 = () => {
         const data = text ? JSON.parse(text) : {};
 
         if (response.ok) {
+          metaLead.confirm(meta);
           setMessage(data.message || "Registration successful!");
           setMessageType("success");
           toast.success("Registration successful!");
@@ -348,7 +345,6 @@ const Signup_V2 = () => {
 
                 {/* Submit Button */}
                 <div className="pt-2">
-                  <MetaLeadConsent checked={metaLead.consent} onChange={metaLead.updateConsent} />
                   <button
                     type="submit"
                     disabled={loading}
@@ -356,6 +352,7 @@ const Signup_V2 = () => {
                   >
                     {loading ? "Submitting Lead..." : "Create Account"}
                   </button>
+                  <MetaLeadNotice />
                 </div>
 
                 {/* Feedback Message */}
