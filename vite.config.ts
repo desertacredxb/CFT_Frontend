@@ -13,6 +13,16 @@ export default defineConfig({
     {
       name: "public-page-html",
       enforce: "post",
+      transformIndexHtml() {
+        return [{
+          tag: "meta",
+          attrs: {
+            name: "facebook-domain-verification",
+            content: "ehe4rd55z82evf1n04xlperjd8ssx0",
+          },
+          injectTo: "head",
+        }];
+      },
       generateBundle(_, bundle) {
         const shell = bundle["index.html"];
         if (!shell || shell.type !== "asset" || typeof shell.source !== "string") {
