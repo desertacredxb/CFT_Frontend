@@ -1,3 +1,4 @@
+import MetaLeadConsent, { useMetaLead } from "../components/MetaLeadConsent";
 import { useEffect, useState } from "react";
 import { clientPortalUrl } from "../data/clientPortal";
 import "../index.css";
@@ -7,6 +8,7 @@ const BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "https://cft-backend.onrender.com";
 
 type ApiResponse = {
+  metaLeadId?: string;
   message?: string;
   status?: boolean | string;
   success?: boolean;
@@ -30,6 +32,7 @@ const Popup = () => {
 
   const [step, setStep] = useState<"form" | "done">("form");
   const [loading, setLoading] = useState(false);
+  const metaLead = useMetaLead();
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -126,7 +129,7 @@ const Popup = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, meta: metaLead.context(phone.trim()) }),
       });
 
       const [thirdPartyResult, localLeadResult] = await Promise.allSettled([
@@ -166,6 +169,7 @@ const Popup = () => {
       }
 
       if (leadResponse.ok) {
+        metaLead.confirm(leadData.metaLeadId);
         setMessage("Registration successful!");
         setMessageType("success");
         toast.success("Registration successful!");
@@ -277,6 +281,7 @@ const Popup = () => {
                 onChange={(e) => setMarketSegment(e.target.value)}
                 className="w-full border border-gray-600 focus:border-[var(--primary-color)] bg-transparent text-white p-2 placeholder-gray-400 outline-none text-sm sm:text-base rounded"
               />
+              <MetaLeadConsent checked={metaLead.consent} onChange={metaLead.updateConsent} />
               <button
                 type="submit"
                 disabled={loading}
