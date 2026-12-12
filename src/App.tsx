@@ -47,7 +47,6 @@ import MarketAI from "./pages/MarketAI";
 import Products from "./pages/Products";
 import Knowledge from "./pages/Knowledge";
 // import RedirectToBlogs from "./components/RedirectToBlogs";
-import MetaPixelTracker from "./components/MetaPixelTracker";
 import Signup_V2 from "./pages/Signup_V2";
 import { ToastContainer } from "react-toastify";
 import ChatBot from "./components/chatbot/NewChatBot";
@@ -66,7 +65,6 @@ function App() {
           autoClose={5000}
           hideProgressBar={false}
         />
-        <MetaPixelTracker />
         <Routes>
           <Route path="/" element={<Landing />} />
           <Route path="/Contact" element={<Contact />} />
