@@ -1,9 +1,10 @@
+import MetaLeadConsent, { useMetaLead } from "./MetaLeadConsent";
 import { useState } from "react";
 import "../index.css";
 import Navbar from "./Nav";
 import Footer from "./Footer";
 
-const baseURL = import.meta.env.VITE_API_BASE_URL;
+const baseURL = import.meta.env.VITE_API_BASE_URL || "https://cft-backend.onrender.com";
 
 const LeadForm = () => {
     const [fullName, setFullName] = useState("");
@@ -15,6 +16,7 @@ const LeadForm = () => {
     const [step, setStep] = useState<"form" | "done">("form");
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
+    const metaLead = useMetaLead();
 
     const handleSubmitForm = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -31,12 +33,13 @@ const LeadForm = () => {
             const res = await fetch(`${baseURL}/api/direct`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ fullName, phone, city, email, marketSegment }),
+                body: JSON.stringify({ fullName, phone, city, email, marketSegment, meta: metaLead.context(email.trim().toLowerCase()) }),
             });
 
             const data = await res.json();
 
             if (res.ok) {
+                metaLead.confirm(data?.metaLeadId);
                 setStep("done");
             } else {
                 setError(data.error || "Failed to submit. Please try again.");
@@ -109,6 +112,7 @@ const LeadForm = () => {
                                 {error && (
                                     <p className="text-red-500 text-sm text-center">{error}</p>
                                 )}
+                                <MetaLeadConsent checked={metaLead.consent} onChange={metaLead.updateConsent} />
                                 <button
                                     type="submit"
                                     disabled={loading}

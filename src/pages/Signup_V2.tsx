@@ -1,3 +1,4 @@
+import MetaLeadConsent, { useMetaLead } from "../components/MetaLeadConsent";
 import { useEffect, useState } from "react";
 import sideImage from "../assets/newabout.webp";
 import { clientPortalUrl } from "../data/clientPortal";
@@ -29,6 +30,7 @@ const Signup_V2 = () => {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error" | "">("");
   const [loading, setLoading] = useState(false);
+  const metaLead = useMetaLead();
 
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("theme")
@@ -105,7 +107,7 @@ const Signup_V2 = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ ...payload, meta: metaLead.context(phone.trim()) }),
       });
 
       // Execute both API calls in parallel
@@ -122,6 +124,11 @@ const Signup_V2 = () => {
           "Local Lead API returned error response:",
           localLeadResult.value.status,
         );
+      }
+
+      if (localLeadResult.status === "fulfilled" && localLeadResult.value.ok) {
+        const captured = await localLeadResult.value.json().catch(() => null);
+        metaLead.confirm(captured?.metaLeadId);
       }
 
       // Process the third-party API result (Primary workflow)
@@ -341,6 +348,7 @@ const Signup_V2 = () => {
 
                 {/* Submit Button */}
                 <div className="pt-2">
+                  <MetaLeadConsent checked={metaLead.consent} onChange={metaLead.updateConsent} />
                   <button
                     type="submit"
                     disabled={loading}

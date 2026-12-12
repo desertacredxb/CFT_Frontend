@@ -4,7 +4,7 @@ import { metaPixelId } from "../data/metaPixel";
 
 declare global {
   interface Window {
-    fbq?: (method: "trackSingle", pixelId: string, event: "PageView") => void;
+    fbq?: (method: "trackSingle", pixelId: string, event: "PageView" | "Lead", data?: Record<string, never>, options?: { eventID: string }) => void;
   }
 }
 
