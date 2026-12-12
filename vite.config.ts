@@ -50,6 +50,26 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      name: "production-tag-manager",
+      transformIndexHtml: {
+        order: "post",
+        handler(html) {
+          const production = (process.env.VERCEL_TARGET_ENV ?? process.env.VERCEL_ENV) === "production";
+          const snippets = /<!-- Google Tag Manager( \(noscript\))? -->\s*<(?:script|noscript)>[\s\S]*?<!-- End Google Tag Manager(?: \(noscript\))?\s*-->/g;
+          for (const [block, noscript] of html.matchAll(snippets)) {
+            if (!block.includes("GTM-MX59FDW6")) continue;
+            html = html.replace(block, "");
+            if (production) {
+              // Keep the new container first even when other plugins prepend tags.
+              const openingTag = noscript ? "<body>" : "<head>";
+              html = html.replace(openingTag, () => openingTag + "\n  " + block);
+            }
+          }
+          return html;
+        },
+      },
+    },
+    {
       name: "public-page-html",
       enforce: "post",
       transformIndexHtml: {
