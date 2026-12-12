@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { publicPageMetadata, publicSite } from "./src/data/publicPageMetadata";
+import { metaPixelId } from "./src/data/metaPixel";
 
 function escapeHtml(text: string) {
   return text.replaceAll("&", "&amp;").replaceAll('"', "&quot;")
@@ -9,6 +10,32 @@ function escapeHtml(text: string) {
 
 // Remove the retired trackers before Vite builds any public page from the HTML template.
 const retiredPixelIds = ["889024904059712", "738311215815734"];
+
+const metaPixelScript = `
+  (function () {
+    if (!window.fbq) {
+      const fbq = function () {
+        if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+        else fbq.queue.push(arguments);
+      };
+      fbq.queue = [];
+      fbq.push = fbq;
+      fbq.loaded = true;
+      fbq.version = "2.0";
+      window.fbq = fbq;
+      window._fbq = window._fbq || fbq;
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(script);
+    }
+    // React Router tracks subsequent page changes.
+    window.fbq.disablePushState = true;
+    window.fbq("init", "${metaPixelId}");
+    window.fbq("trackSingle", "${metaPixelId}", "PageView");
+  })();
+`;
 
 function removeRetiredPixels(html: string) {
   return html.replace(/<(script|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, (element) => {
@@ -37,6 +64,20 @@ export default defineConfig({
                 content: "ehe4rd55z82evf1n04xlperjd8ssx0",
               },
               injectTo: "head",
+            }, {
+              tag: "script",
+              children: metaPixelScript,
+              injectTo: "head",
+            }, {
+              tag: "noscript",
+              children: [{
+                tag: "img",
+                attrs: {
+                  src: `https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`,
+                  width: "1", height: "1", style: "display:none", alt: "",
+                },
+              }],
+              injectTo: "body-prepend",
             }],
           };
         },

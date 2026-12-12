@@ -54,10 +54,12 @@ import LeadForm from "./components/LeadForm";
 import McxTradingPage from "./pages/Markets/Mcx";
 import CryptoTradingPage from "./pages/Markets/Crypto";
 import Popup from "./components/PopUp";
+import MetaPageViews from "./components/MetaPageViews";
 
 function App() {
   return (
     <Router>
+      <MetaPageViews />
       <Popup />
       <>
         <ToastContainer
