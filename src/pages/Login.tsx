@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
@@ -129,7 +130,7 @@ const Login = () => {
             <p className="text-center text-gray-600 dark:text-gray-400 text-sm">
               Don't have an account?{" "}
               <a
-                href="/signup"
+                href={clientPortalUrl}
                 className="font-medium text-teal-500 hover:text-teal-600 dark:hover:text-teal-400"
               >
                 Sign up
