@@ -3,6 +3,7 @@ import {
   FaInstagram,
   FaTelegram,
   FaTwitter,
+  FaWhatsapp,
   FaYoutube,
 } from "react-icons/fa";
 import { IoMdSend } from "react-icons/io";
@@ -90,7 +91,7 @@ const Footer = () => {
             <img src={"/MT-logo.png"} alt="Logo" className="w-40" draggable="false" />
           </div>
 
-          <div className="flex space-x-4 mt-4">
+          <div className="flex flex-wrap gap-4 mt-4">
             {[
               {
                 href: "https://www.facebook.com/profile.php?id=61597307143881&sk=about",
@@ -100,7 +101,11 @@ const Footer = () => {
                 href: "https://www.instagram.com/mt_offficial?knvt=bzZzcmZ0OWpxamk3",
                 icon: <FaInstagram size={20} />,
               },
-
+              {
+                href: "https://whatsapp.com/channel/0029VaMrKNc6rsQvPQFC863Z",
+                icon: <FaWhatsapp size={20} />,
+                label: "WhatsApp Channel",
+              },
               {
                 href: "https://www.youtube.com/@mastertraderinsights",
                 icon: <FaYoutube size={20} />,
@@ -113,14 +118,14 @@ const Footer = () => {
                 href: "https://x.com/MasterrTraderr",
                 icon: <FaTwitter size={20} />,
               },
-            ].map(({ href, icon }, idx) => (
+            ].map(({ href, icon, label }, idx) => (
               <a
                 key={idx}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[var(--primary-color)] text-black dark:text-black p-2 rounded-full hover:opacity-80 dark:shadow-[0_0_10px_var(--primary-color)] transition"
-                aria-label={`Link to social media ${idx + 1}`}
+                aria-label={label ?? `Link to social media ${idx + 1}`}
               >
                 {icon}
               </a>
