@@ -30,6 +30,8 @@ const Blog2 = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedDate, setSelectedDate] = useState("");
+  const [topic, setTopic] = useState("");
+  const topics = [...new Set(blogPosts.flatMap(post => post.tags ?? []).map(tag => tag.trim()).filter(Boolean))].sort();
   const postsPerPage = 9;
   const navigate = useNavigate();
   const location = useLocation();
@@ -38,8 +40,9 @@ const Blog2 = () => {
     const params = new URLSearchParams(location.search);
     const pageFromURL = parseInt(params.get("page") || "1");
     setCurrentPage(pageFromURL);
-    fetchBlogPosts();
   }, [location.search]);
+
+  useEffect(() => { fetchBlogPosts(); }, []);
 
   // const fetchBlogPosts = async () => {
   //   try {
@@ -75,8 +78,8 @@ const Blog2 = () => {
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
-    navigate(`?page=${page}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (page !== currentPage) navigate(`?page=${page}`);
+    if (page !== currentPage) window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handlePostClick = (slug: string) => {
@@ -102,7 +105,7 @@ const Blog2 = () => {
     const matchesDate = selectedDate
       ? post.datePublished?.startsWith(selectedDate)
       : true;
-    return matchesDate;
+    return matchesDate && (!topic || post.tags?.some(tag => tag.trim() === topic));
   });
 
   const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
@@ -218,15 +221,21 @@ const Blog2 = () => {
               placeholder="Search by title or content"
               value={searchTerm}
               disabled={loading || Boolean(error)}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => { setSearchTerm(e.target.value); handlePageChange(1); }}
               className="w-full md:w-[65%] p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-black dark:text-white disabled:opacity-50"
             />
 
+            <select aria-label="Filter articles by topic" value={topic}
+              onChange={(e) => { setTopic(e.target.value); handlePageChange(1); }}
+              className="w-full md:w-auto md:max-w-[30%] p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <option value="">All articles</option>
+              {topics.map(tag => <option key={tag} value={tag}>{tag}</option>)}
+            </select>
             <input
               type="date"
               value={selectedDate}
               disabled={loading || Boolean(error)}
-              onChange={(e) => setSelectedDate(e.target.value)}
+              onChange={(e) => { setSelectedDate(e.target.value); handlePageChange(1); }}
               className="w-full md:w-[30%] p-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-black dark:text-white disabled:opacity-50"
             />
           </div>

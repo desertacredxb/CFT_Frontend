@@ -18,7 +18,7 @@ const footerLinks = [
     href: "/about",
   },
   {
-    label: "Insights",
+    label: "Blogs",
     href: "/blogs",
   },
   {
