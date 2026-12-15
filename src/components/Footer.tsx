@@ -93,11 +93,11 @@ const Footer = () => {
           <div className="flex space-x-4 mt-4">
             {[
               {
-                href: "https://www.facebook.com/share/18mrmReDz1/",
+                href: "https://www.facebook.com/profile.php?id=61597307143881&sk=about",
                 icon: <FaFacebookF size={20} />,
               },
               {
-                href: "https://www.instagram.com/marketseekhoofficial?igsh=YTcydXM3enN0OG0z",
+                href: "https://www.instagram.com/mt_offficial?knvt=bzZzcmZ0OWpxamk3",
                 icon: <FaInstagram size={20} />,
               },
 
