@@ -1,5 +1,5 @@
 import MetaLeadNotice, { useMetaLead } from "../components/MetaLeadNotice";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { clientPortalUrl } from "../data/clientPortal";
 import "../index.css";
 import { usePopup } from "../components/PopupContext";
@@ -27,7 +27,7 @@ const parseResponse = async (response: Response): Promise<ApiResponse> => {
 };
 
 const Popup = () => {
-  const { showPopup, openPopup, closePopup } = usePopup();
+  const { showPopup, closePopup } = usePopup();
 
   const [step, setStep] = useState<"form" | "done">("form");
   const [loading, setLoading] = useState(false);
@@ -44,17 +44,6 @@ const Popup = () => {
 
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error" | "">("");
-
-  useEffect(() => {
-    const hasShown = sessionStorage.getItem("bonusPopupShown");
-    if (!hasShown) {
-      const timer = setTimeout(() => {
-        sessionStorage.setItem("bonusPopupShown", "true");
-        openPopup();
-      }, 7000);
-      return () => clearTimeout(timer);
-    }
-  }, [openPopup]);
 
   const handleClose = () => {
     closePopup();
