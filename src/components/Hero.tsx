@@ -46,7 +46,7 @@ const HeroSection: React.FC = () => {
   }, [offers]);
 
   return (
-    <section className="relative min-h-[80vh] md:h-screen flex items-center overflow-hidden">
+    <section className="relative min-h-[80vh] md:min-h-screen flex items-center overflow-hidden">
       {/* Background Video */}
       <img
         className="absolute top-0 left-0 w-full h-full object-cover z-0"
@@ -58,9 +58,9 @@ const HeroSection: React.FC = () => {
       <div className="absolute top-0 left-0 w-full h-full bg-black bg-opacity-80 z-0" />
 
       {/* Main Content */}
-      <div className="relative z-10  w-11/12 md:w-5/6 mx-auto  flex flex-col md:flex-row justify-between items-center gap-10 py-12 md:py-0">
+      <div className="relative z-10  w-11/12 md:w-5/6 mx-auto  flex flex-col md:flex-row justify-between items-center gap-10 py-12">
         {/* Left Content */}
-        <div className="max-w-2xl text-white space-y-8">
+        <div className="max-w-2xl text-white flex flex-col items-start gap-6">
           <h1 className="text-4xl font-bold leading-tight text-start">
             India's #1 Online Trading Platform
           </h1>
@@ -87,7 +87,7 @@ const HeroSection: React.FC = () => {
 
           <a
             href={clientPortalUrl}
-            className="mt-5 bg-[var(--primary-color)] text-black px-8 py-3 rounded-full font-semibold hover:bg-white shadow-[0_0_25px_var(--primary-color)] transition duration-300 w-fit"
+            className="inline-flex items-center justify-center bg-[var(--primary-color)] text-black px-8 py-3 rounded-full font-semibold hover:bg-white shadow-[0_0_25px_var(--primary-color)] transition duration-300 w-fit"
           >
             Start Trading Now
           </a>
