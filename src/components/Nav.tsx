@@ -32,7 +32,6 @@ const Navbar = () => {
   const navItems = [
     { label: "Home", path: "/" },
     { label: "Blogs", path: "/blogs" },
-    { label: "Market AI", path: "/market-ai" },
     { label: "About Us", path: "/about" },
     { label: "Contact Us", path: "/Contact" },
     { label: "Features", path: "/features" },

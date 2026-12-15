@@ -108,6 +108,7 @@ export default defineConfig({
           this.error("Missing built index.html");
         }
         for (const [page, { title, description }] of Object.entries(publicPageMetadata)) {
+          if (page === "market-ai") continue;
           const tags = [
             `<title>${escapeHtml(title)}</title>`,
             `<meta data-rh="true" name="description" content="${escapeHtml(description)}" />`,

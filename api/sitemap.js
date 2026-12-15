@@ -4,7 +4,7 @@ const PUBLIC_PAGES = [
   "/products/stocks", "/products/commodity", "/products/indexes", "/products/forex",
   "/products/comex", "/markets", "/markets/mcx", "/markets/crypto",
   "/markets/us-stocks-indices", "/markets/forex", "/markets/comex", "/markets/nse-f-o",
-  "/market-ai", "/knowledge", "/knowledge/trading", "/knowledge/equity-trading",
+  "/knowledge", "/knowledge/trading", "/knowledge/equity-trading",
   "/knowledge/future-options", "/knowledge/commodity-trading", "/knowledge/margin-trading",
   "/knowledge/intraday-trading", "/blogs", "/privacy-policy", "/terms-conditions", "/disclaimer",
 ];
@@ -22,7 +22,7 @@ function sitemapEntry(path, modified) {
 
 export default async function sitemapHandler(_request, response) {
   try {
-    // Use the same public CMS as Insights. The website's /api proxy serves the trading portal.
+    // Use the same public CMS as Blogs. The website's /api proxy serves the trading portal.
     const cms = process.env.VITE_API_BASE_URL || "https://cft-backend.onrender.com";
     const result = await fetch(new URL("/api/blogs/viewblog", cms), {
       headers: { accept: "application/json" },

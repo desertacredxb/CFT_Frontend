@@ -203,10 +203,7 @@ const Blog2 = () => {
           {/* Header Section */}
           <div className="max-w-7xl mx-auto text-center">
             <h1 className="text-3xl sm:text-4xl font-bold">
-              Latest{" "}
-              <span className="text-[var(--primary-color)] italic">
-                Blog Updates
-              </span>
+              Blogs
             </h1>
             <p className="mt-2 max-w-2xl mx-auto text-gray-500 dark:text-gray-300">
               Stay informed with the latest updates in trading, markets, and the

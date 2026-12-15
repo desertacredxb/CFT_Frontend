@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/market-ai",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/page-html/market-ai.html",
+      "destination": "/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
@@ -9,7 +21,7 @@
       "destination": "https://v2.mastertrader.co.in/api/:path*"
     },
     {
-      "source": "/:page(markets|market-ai|disclaimer)",
+      "source": "/:page(markets|disclaimer)",
       "destination": "/page-html/:page.html"
     },
     {
