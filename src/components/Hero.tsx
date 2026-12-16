@@ -1,3 +1,4 @@
+import { clientPortalUrl } from "../data/clientPortal";
 import React, { useEffect, useState } from "react";
 import home from "../assets/Home.jpg";
 import axios from "axios";
@@ -85,7 +86,7 @@ const HeroSection: React.FC = () => {
           </p>
 
           <a
-            href="https://v2.mastertrader.co.in/client/register.html"
+            href={clientPortalUrl}
             className="inline-flex items-center justify-center bg-[var(--primary-color)] text-black px-8 py-3 rounded-full font-semibold hover:bg-white shadow-[0_0_25px_var(--primary-color)] transition duration-300 w-fit"
           >
             Start Trading Now
