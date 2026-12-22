@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-import worldGraph from "../assets/1.png";
+import worldGraph from "../assets/1.webp";
 import Footer from "../components/Footer";
 import Navbar from "../components/Nav";
 import { FaCheckCircle } from "react-icons/fa";

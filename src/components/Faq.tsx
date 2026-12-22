@@ -1,7 +1,7 @@
 import { clientPortalUrl } from "../data/clientPortal";
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import faq_img from "../assets/FAQ with Text.png";
+import faq_img from "../assets/faq-with-text.webp";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -118,6 +118,9 @@ const ToggleFAQ = () => {
             <img
               src={faq_img}
               alt="FAQ Illustration"
+              width={864}
+              height={1295}
+              loading="lazy"
               className="w-72 max-w-sm"
               draggable="false"
             />

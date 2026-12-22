@@ -1,7 +1,7 @@
 import AppInstallLinks from "./AppInstallLinks";
 import { clientPortalUrl } from "../data/clientPortal";
 // import gif from "../assets/trading-gif.gif"; // ✅ new gif
-import gif from "../assets/trading-img.png";
+import gif from "../assets/trading-img.webp";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { useEffect } from "react";
@@ -26,6 +26,9 @@ export default function DownloadSection() {
           <img
             src={gif}
             alt="Master Trader on desktop and mobile"
+            width={1111}
+            height={1111}
+            loading="lazy"
             className="max-w-[90%] md:max-w-full "
             draggable="false"
           />

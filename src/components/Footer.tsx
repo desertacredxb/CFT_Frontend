@@ -8,7 +8,7 @@ import {
 } from "react-icons/fa";
 import { IoMdSend } from "react-icons/io";
 import { useState } from "react";
-import footerbg from "../assets/cft-footer.png";
+import footerbg from "../assets/cft-footer.webp";
 const baseURL = import.meta.env.VITE_API_BASE_URL;
 
 

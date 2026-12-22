@@ -1,7 +1,7 @@
-import image1 from "../assets/S1.png";
-import image2 from "../assets/S2.jpg";
-import image3 from "../assets/S3.png";
-import image4 from "../assets/S4.png";
+import image1 from "../assets/S1.webp";
+import image2 from "../assets/S2.webp";
+import image3 from "../assets/S3.webp";
+import image4 from "../assets/S4.webp";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
