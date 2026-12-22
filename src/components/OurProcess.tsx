@@ -1,8 +1,8 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import step1 from "../assets/1.png";
+import step1 from "../assets/1.webp";
 import step2 from "../assets/2.png";
-import step3 from "../assets/1.png";
+import step3 from "../assets/1.webp";
 import step4 from "../assets/2.png";
 import Navbar from "./Nav";
 import Footer from "./Footer";

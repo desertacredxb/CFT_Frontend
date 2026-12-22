@@ -3,14 +3,14 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import zero from "../assets/whyTrade/zero.png";
-import fivex from "../assets/whyTrade/500x.png";
-import zeroTax from "../assets/whyTrade/Tax.png";
-import register from "../assets/whyTrade/register.png";
-import withdrawal from "../assets/whyTrade/withdrawl.png";
-import support from "../assets/whyTrade/support.png";
-import security from "../assets/whyTrade/security.png";
-import traders from "../assets/whyTrade/HappyTraders.png";
+import zero from "../assets/whyTrade/zero.webp";
+import fivex from "../assets/whyTrade/500x.webp";
+import zeroTax from "../assets/whyTrade/Tax.webp";
+import register from "../assets/whyTrade/register.webp";
+import withdrawal from "../assets/whyTrade/withdrawl.webp";
+import support from "../assets/whyTrade/support.webp";
+import security from "../assets/whyTrade/security.webp";
+import traders from "../assets/whyTrade/HappyTraders.webp";
 
 const features = [
   {

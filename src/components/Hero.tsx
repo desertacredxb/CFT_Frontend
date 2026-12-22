@@ -1,6 +1,6 @@
 import { clientPortalUrl } from "../data/clientPortal";
 import React, { useEffect, useState } from "react";
-import home from "../assets/Home.jpg";
+import home from "../assets/Home.webp";
 import axios from "axios";
 
 const baseURL = import.meta.env.VITE_API_BASE_URL;
